@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="light-mode">
+    <header>
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <button id="theme-toggle">Dark Mode</button>
+    </header>
+
+    <main>
+      <!-- Balance Section -->
+      <section id="balance-section">
+        <span id="balance-display">$0.00</span>
+      </section>
+
+      <!-- Transaction Form Section -->
+      <section id="form-section">
+        <form id="transaction-form">
+          <input id="item-name" type="text" placeholder="Item name" />
+          <span id="item-name-error" class="error-msg"></span>
+
+          <input id="item-amount" type="number" step="0.01" min="0.01" placeholder="Amount" />
+          <span id="item-amount-error" class="error-msg"></span>
+
+          <select id="item-category">
+            <option value="">Select a category</option>
+          </select>
+          <span id="item-category-error" class="error-msg"></span>
+
+          <button type="submit">Add Transaction</button>
+        </form>
+      </section>
+
+      <!-- Spending Limit Section -->
+      <section id="spending-limit-section">
+        <input id="limit-input" type="number" step="0.01" min="0.01" placeholder="Spending limit" />
+        <span id="limit-error" class="error-msg"></span>
+        <button id="limit-save">Set Limit</button>
+        <button id="limit-clear">Clear Limit</button>
+        <span id="limit-display"></span>
+      </section>
+
+      <!-- Custom Category Section -->
+      <section id="custom-category-section">
+        <input id="custom-cat-input" type="text" maxlength="50" placeholder="New category name" />
+        <span id="custom-cat-error" class="error-msg"></span>
+        <button id="custom-cat-save">Add Category</button>
+        <span id="custom-cat-max-msg" hidden>Maximum categories reached.</span>
+      </section>
+
+      <!-- Sort Section -->
+      <section id="sort-section">
+        <label>Sort by:</label>
+        <button class="sort-btn" data-sort="amount-asc">Amount ↑</button>
+        <button class="sort-btn" data-sort="amount-desc">Amount ↓</button>
+        <button class="sort-btn" data-sort="category-az">Category A–Z</button>
+      </section>
+
+      <!-- Transaction List Section -->
+      <section id="transaction-list-section">
+        <ul id="transaction-list"></ul>
+        <p id="empty-state-msg" hidden>No transactions yet. Add one above.</p>
+      </section>
+
+      <!-- Chart Section -->
+      <section id="chart-section">
+        <canvas id="spending-chart"></canvas>
+        <p id="chart-empty-msg" hidden>No data to display.</p>
+      </section>
+
+      <!-- Monthly Summary Section -->
+      <details id="summary-section">
+        <summary>Monthly Summary</summary>
+        <div id="summary-content"></div>
+      </details>
+    </main>
+
+    <div id="warning-banner" hidden role="alert"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
