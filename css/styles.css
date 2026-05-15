@@ -231,3 +231,77 @@ button:focus {
 #theme-toggle:hover {
   opacity: 0.88;
 }
+
+/* ------------------------------------------------------------
+   16. Chart Section (Requirements 4.4, 11.1)
+   ------------------------------------------------------------ */
+#chart-section {
+  text-align: center;
+}
+
+#spending-chart {
+  max-width: 400px;
+  max-height: 400px;
+  margin: 0 auto;
+  display: block;
+}
+
+#chart-empty-msg {
+  color: var(--text-secondary);
+  padding: 1rem 0;
+}
+
+/* ------------------------------------------------------------
+   17. Summary Section (Requirements 6.1, 11.1)
+   ------------------------------------------------------------ */
+#summary-section {
+  padding: 1.25rem;
+}
+
+#summary-content {
+  margin-top: 0.75rem;
+}
+
+/* Month group heading */
+.summary-month-heading {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin: 1rem 0 0.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Individual transaction row inside summary */
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+/* ------------------------------------------------------------
+   18. Warning Banner (Requirements 10.3, 10.4, 11.1)
+   ------------------------------------------------------------ */
+#warning-banner {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  z-index: 1000;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+}
